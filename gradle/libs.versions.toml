@@ -2,7 +2,7 @@
 jvm = "25"
 jvm-target = "25"
 
-standard = "20261125.95b78a3-SNAPSHOT"
+standard = "20261126.0d9969c-SNAPSHOT"
 
 koin = "4.2.2"
 colormath = "3.7.1"
