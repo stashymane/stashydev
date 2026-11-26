@@ -2,7 +2,7 @@
 jvm = "25"
 jvm-target = "25"
 
-standard = "20261118.603dbbe-SNAPSHOT"
+standard = "20261125.95b78a3-SNAPSHOT"
 
 koin = "4.2.2"
 colormath = "3.7.1"
@@ -13,7 +13,7 @@ jlayer = "1.0.1.4"
 mp3spi = "1.9.5.4"
 kotest = "6.2.7"
 testResources = "0.16.3"
-buildkonfig = "0.24.0"
+buildkonfig = "0.24.1"
 
 [libraries]
 standard-data = { module = "dev.stashy.standard:data", version.ref = "standard" }

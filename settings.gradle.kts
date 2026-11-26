@@ -41,7 +41,7 @@ dependencyResolutionManagement {
             from(files("gradle/kotlin.versions.toml"))
         }
         register("ktorLibs") {
-            from("io.ktor:ktor-version-catalog:3.6.0")
+            from("io.ktor:ktor-version-catalog:3.6.2")
         }
         register("composeLibs") {
             from(files("gradle/compose.versions.toml"))
