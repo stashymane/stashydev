@@ -20,6 +20,7 @@ jobs:
         with:
           pattern: 'web-*'
           path: artifacts
+          merge-multiple: true
 
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v4
