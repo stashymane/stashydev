@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import dev.stashy.navigation.compose.LocalNavigator
+import dev.stashy.standard.ui.components.scroll.VerticalScrollbar
 import dev.stashy.standard.ui.responsive.ContainerSize
 import dev.stashy.standard.ui.responsive.LocalResponsiveInfo
 import model.Links
@@ -37,78 +38,83 @@ fun HomeScreen(
 
     val expanded = LocalResponsiveInfo.current.width > ContainerSize.Medium
 
-    Column(
-        Modifier.verticalScroll(scrollState)
-            .padding(LocalScaffoldPadding.current)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-    ) {
-        Grid(
-            {
-                if (expanded) {
-                    column(1f / 2f)
-                    column(1f / 2f)
-                } else {
-                    column(1.fr)
-                }
-
-                gap(16.dp)
-            },
-            Modifier.fillMaxWidth()
+    Row {
+        Column(
+            Modifier
+                .weight(1f)
+                .verticalScroll(scrollState)
+                .padding(LocalScaffoldPadding.current)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         ) {
-            Text(
-                "stashymane",
-                Modifier.padding(vertical = 8.dp, horizontal = 16.dp)
-                    .gridItem(alignment = BottomStart),
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontWeight = W900,
-                    letterSpacing = 0.075.em
-                ),
-            )
+            Grid(
+                {
+                    if (expanded) {
+                        column(1f / 2f)
+                        column(1f / 2f)
+                    } else {
+                        column(1.fr)
+                    }
 
-            Row(
-                Modifier.gridItem().fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
+                    gap(16.dp)
+                },
+                Modifier.fillMaxWidth()
             ) {
-                Links.Groups.All.forEach { group ->
-                    HeaderLinkSection {
-                        group.links.forEach { link ->
-                            SocialIcon(
-                                url = link.url,
-                                icon = link.url.getIcon(),
-                                tooltip = link.name
-                            )
+                Text(
+                    "stashymane",
+                    Modifier.padding(vertical = 8.dp, horizontal = 16.dp)
+                        .gridItem(alignment = BottomStart),
+                    style = MaterialTheme.typography.displaySmall.copy(
+                        fontWeight = W900,
+                        letterSpacing = 0.075.em
+                    ),
+                )
+
+                Row(
+                    Modifier.gridItem().fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
+                ) {
+                    Links.Groups.All.forEach { group ->
+                        HeaderLinkSection {
+                            group.links.forEach { link ->
+                                SocialIcon(
+                                    url = link.url,
+                                    icon = link.url.getIcon(),
+                                    tooltip = link.name
+                                )
+                            }
                         }
                     }
                 }
             }
-        }
 
-        Grid(
-            {
-                if (expanded) {
-                    column(1f / 3f)
-                    column(1f / 3f)
-                    column(1f / 3f)
-                } else {
-                    column(1.fr)
+            Grid(
+                {
+                    if (expanded) {
+                        column(1f / 3f)
+                        column(1f / 3f)
+                        column(1f / 3f)
+                    } else {
+                        column(1.fr)
+                    }
+
+                    gap(16.dp)
+                },
+                Modifier.fillMaxWidth()
+            ) {
+                vm.cards.forEach { card ->
+                    NavBlock(
+                        Modifier.fillMaxWidth(),
+                        onClick = { navigator.navigate(card.screen) },
+                        icon = card.icon,
+                        text = stringResource(card.title),
+                        background = { card.background.invoke(this) })
                 }
-
-                gap(16.dp)
-            },
-            Modifier.fillMaxWidth()
-        ) {
-            vm.cards.forEach { card ->
-                NavBlock(
-                    Modifier.fillMaxWidth(),
-                    onClick = { navigator.navigate(card.screen) },
-                    icon = card.icon,
-                    text = stringResource(card.title),
-                    background = { card.background.invoke(this) })
             }
-        }
 
-        SiteFooter()
+            SiteFooter()
+        }
+        VerticalScrollbar(scrollState)
     }
 }
 

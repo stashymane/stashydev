@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.dp
 import coil3.ImageLoader
 import coil3.compose.AsyncImagePainter
 import coil3.compose.LocalPlatformContext
@@ -26,6 +27,8 @@ import coil3.serviceLoaderEnabled
 import coil3.svg.SvgDecoder
 import coil3.util.DebugLogger
 import dev.stashy.home.Res
+import dev.stashy.standard.ui.components.scroll.LocalScrollbarStyle
+import dev.stashy.standard.ui.components.scroll.ScrollbarStyle
 import dev.stashy.standard.ui.responsive.LocalResponsiveInfo
 import dev.stashy.standard.ui.responsive.rememberResponsiveInfo
 import org.koin.compose.KoinApplication
@@ -54,14 +57,16 @@ fun App() {
     KoinApplication(koinConfiguration {
         modules(KoinModule)
     }) {
-        val responsiveInfo = rememberResponsiveInfo()
-
         PreloadContent()
 
         AppTheme(Color(0xFF9476FF)) {
+            val responsiveInfo = rememberResponsiveInfo()
+            val scrollbarStyle = ScrollbarStyle.default(thickness = 4.dp)
+
             Surface(color = MaterialTheme.colorScheme.background) {
                 CompositionLocalProvider(
-                    LocalResponsiveInfo provides responsiveInfo
+                    LocalResponsiveInfo provides responsiveInfo,
+                    LocalScrollbarStyle provides scrollbarStyle,
                 ) {
                     Box {
                         BackgroundImageOverlay(

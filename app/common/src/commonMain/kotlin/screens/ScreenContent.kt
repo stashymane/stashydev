@@ -1,11 +1,6 @@
 package screens
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -23,9 +18,10 @@ fun ScreenContent(
 ) {
     val scrollState = rememberScrollState()
 
-    Box(modifier) {
+    Row(modifier) {
         Column(
             Modifier
+                .weight(1f)
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(LocalScaffoldPadding.current),
@@ -37,7 +33,7 @@ fun ScreenContent(
 
         VerticalScrollbar(
             scrollState,
-            Modifier.align(Alignment.TopEnd).padding(LocalScaffoldPadding.current)
+            Modifier.padding(LocalScaffoldPadding.current)
         )
     }
 }
