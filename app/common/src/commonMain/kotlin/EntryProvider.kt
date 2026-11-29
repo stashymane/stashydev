@@ -3,6 +3,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment.Companion.Center
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -18,10 +19,12 @@ import ui.modifiers.outerBorder
 import ui.nav.LayoutConfig
 import ui.nav.ResponsiveScene
 import ui.nav.crossRootMetadata
+import ui.theme.outlineLow
 
 @Composable
 private fun Modifier.defaultSceneEffects() = background(MaterialTheme.colorScheme.surface)
-    .outerBorder(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
+    .outerBorder(1.dp, MaterialTheme.colorScheme.outlineLow)
+    .outerBorder(2.dp, Color.Black)
 
 private fun sceneMetadata(
     screen: Screen,

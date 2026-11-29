@@ -1,31 +1,34 @@
-package ui.components.nav
+package screens.home.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import dev.stashy.home.Res
 import dev.stashy.home.block_projects_1k
+import dev.stashy.standard.ui.animation.tweenInstantOut
 import dev.stashy.standard.ui.gradients.easedVerticalGradient
 import dev.stashy.standard.ui.gradients.stop
 import dev.stashy.standard.ui.gradients.toEasingFunction
 import icons.Icons
 import icons.outlinelarge.CaptivePortal
 import org.jetbrains.compose.resources.imageResource
+import ui.components.nav.NavTitle
 import ui.preview.ComponentPreview
 import ui.preview.PreviewHost
 import ui.theme.indication.scale
@@ -39,19 +42,27 @@ fun NavBlock(
     background: @Composable BoxScope.() -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val surfaceColor = MaterialTheme.colorScheme.surface
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val focused by interactionSource.collectIsFocusedAsState()
+
+    val surfaceColor by animateColorAsState(
+        if (hovered || focused) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surface,
+        tweenInstantOut(150)
+    )
 
     Box(
         modifier.sizeIn(minHeight = 300.dp)
+            .hoverable(interactionSource)
             .clickable(
                 onClick = onClick,
                 interactionSource = interactionSource,
                 indication = null
             )
-            .pointerHoverIcon(PointerIcon.Hand)
-            .indication(interactionSource, scale())
-            .indication(interactionSource, ripple())
-            .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
+            .pointerHoverIcon(Hand)
+            .indication(
+                interactionSource,
+                scale(pressedScale = 0.95f, animationSpec = tweenInstantOut())
+            )
             .background(surfaceColor)
     ) {
         Box(Modifier.graphicsLayer {
