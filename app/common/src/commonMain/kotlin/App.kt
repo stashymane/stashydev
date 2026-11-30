@@ -39,6 +39,8 @@ import ui.PreloadContent
 import ui.modifiers.dotGridOverlay
 import ui.preview.DevicePreview
 import ui.theme.AppTheme
+import ui.theme.LocalThemePaletteCache
+import ui.theme.ThemePaletteCache
 
 @Composable
 fun App() {
@@ -57,27 +59,32 @@ fun App() {
     KoinApplication(koinConfiguration {
         modules(KoinModule)
     }) {
-        PreloadContent()
+        val paletteCache = remember { ThemePaletteCache() }
+        PreloadContent(paletteCache)
 
-        AppTheme(Color(0xFF9476FF)) {
-            val responsiveInfo = rememberResponsiveInfo()
-            val scrollbarStyle = ScrollbarStyle.default(thickness = 4.dp)
+        CompositionLocalProvider(
+            LocalThemePaletteCache provides paletteCache,
+        ) {
+            AppTheme(Color(0xFF9476FF)) {
+                val responsiveInfo = rememberResponsiveInfo()
+                val scrollbarStyle = ScrollbarStyle.default(thickness = 4.dp)
 
-            Surface(color = MaterialTheme.colorScheme.background) {
-                CompositionLocalProvider(
-                    LocalResponsiveInfo provides responsiveInfo,
-                    LocalScrollbarStyle provides scrollbarStyle,
-                ) {
-                    Box {
-                        BackgroundImageOverlay(
-                            "drawable/brick_wall_006_diff_2k.webp",
-                            Modifier.matchParentSize().graphicsLayer {
-                                blendMode = BlendMode.Multiply
-                            },
-                            1f
-                        )
-                        Box(Modifier.matchParentSize().dotGridOverlay(MaterialTheme.colorScheme.background))
-                        Navigation()
+                Surface(color = MaterialTheme.colorScheme.background) {
+                    CompositionLocalProvider(
+                        LocalResponsiveInfo provides responsiveInfo,
+                        LocalScrollbarStyle provides scrollbarStyle,
+                    ) {
+                        Box {
+                            BackgroundImageOverlay(
+                                "drawable/brick_wall_006_diff_2k.webp",
+                                Modifier.matchParentSize().graphicsLayer {
+                                    blendMode = BlendMode.Multiply
+                                },
+                                1f
+                            )
+                            Box(Modifier.matchParentSize().dotGridOverlay(MaterialTheme.colorScheme.background))
+                            Navigation()
+                        }
                     }
                 }
             }

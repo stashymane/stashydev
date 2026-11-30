@@ -1,11 +1,7 @@
 package ui.theme
 
 import androidx.compose.material3.ColorScheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamicColorScheme
@@ -17,37 +13,56 @@ data class ThemePaletteKey(
     val style: PaletteStyle,
 )
 
-class ThemePaletteCache {
+class ThemePaletteCache(
+    private val maxRetainedEntries: Int = 20,
+) {
     private class Entry(
         val colorScheme: ColorScheme,
         var refCount: Int,
     )
 
-    private val entries = mutableMapOf<ThemePaletteKey, Entry>()
+    private val entries = LinkedHashMap<ThemePaletteKey, Entry>()
 
     fun acquire(key: ThemePaletteKey): ColorScheme {
-        val entry = entries.getOrPut(key) {
-            Entry(
-                colorScheme = dynamicColorScheme(
-                    seedColor = key.seedColor,
-                    isDark = key.isDark,
-                    style = key.style,
-                    primary = key.seedColor,
-                ),
-                refCount = 0,
-            )
-        }
+        val entry = entries.remove(key) ?: Entry(colorScheme = key.toColorScheme(), refCount = 0)
         entry.refCount++
+        entries[key] = entry
         return entry.colorScheme
+    }
+
+    fun prefill(keys: Iterable<ThemePaletteKey>) {
+        keys.forEach { key ->
+            val _ = entries.getOrPut(key) { Entry(colorScheme = key.toColorScheme(), refCount = 0) }
+        }
+        evictUnreferenced()
     }
 
     fun release(key: ThemePaletteKey) {
         val entry = entries[key] ?: return
         entry.refCount--
-        if (entry.refCount <= 0) {
-            entries.remove(key)
+        evictUnreferenced()
+    }
+
+    private fun evictUnreferenced() {
+        var unreferenced = entries.count { it.value.refCount <= 0 }
+        if (unreferenced <= maxRetainedEntries) return
+
+        val iterator = entries.iterator()
+        while (iterator.hasNext() && unreferenced > maxRetainedEntries) {
+            val [_, entry] = iterator.next()
+            if (entry.refCount <= 0) {
+                iterator.remove()
+                unreferenced--
+            }
         }
     }
+
+    private fun ThemePaletteKey.toColorScheme() = dynamicColorScheme(
+        seedColor = seedColor,
+        isDark = isDark,
+        style = style,
+        primary = seedColor,
+    )
 }
 
 val LocalThemePaletteCache = staticCompositionLocalOf<ThemePaletteCache?> { null }
