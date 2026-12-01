@@ -18,6 +18,8 @@ fun PreloadContent(
     projects: ProjectsRepository = koinInject(),
     about: AboutRepository = koinInject()
 ) {
+    PreloadPlatformContent()
+
     val isDark = LocalSettings.current.themeMode.isDark()
 
     LaunchedEffect(isDark) {
