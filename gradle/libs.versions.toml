@@ -16,6 +16,7 @@ testResources = "0.16.3"
 buildkonfig = "0.24.1"
 
 [libraries]
+standard-coroutineUtil = { module = "dev.stashy.standard:coroutine-util", version.ref = "standard" }
 standard-data = { module = "dev.stashy.standard:data", version.ref = "standard" }
 standard-navigation = { module = "dev.stashy.standard:navigation", version.ref = "standard" }
 standard-ui-animation = { module = "dev.stashy.standard:ui-animation", version.ref = "standard" }
@@ -43,8 +44,8 @@ testResources = { module = "com.goncalossilva:resources", version.ref = "testRes
 
 [bundles]
 koin = ["koin-core", "koin-compose", "koin-compose-viewmodel"]
-standard = ["standard-data", "standard-navigation", "standard-ui-animation",
-    "standard-ui-components", "standard-ui-gradients", "standard-ui-responsive"]
+standard = ["standard-data", "standard-navigation", "standard-ui-animation", "standard-ui-components",
+    "standard-ui-gradients", "standard-ui-responsive", "standard-coroutineUtil"]
 
 [plugins]
 buildkonfig = { id = "com.codingfeline.buildkonfig", version.ref = "buildkonfig" }
