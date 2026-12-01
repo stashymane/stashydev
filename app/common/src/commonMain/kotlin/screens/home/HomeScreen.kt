@@ -1,5 +1,6 @@
 package screens.home
 
+import androidx.compose.animation.core.EaseOutCubic
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -15,13 +16,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.stashy.navigation.compose.LocalNavigator
 import dev.stashy.standard.ui.components.scroll.VerticalScrollbar
+import dev.stashy.standard.ui.components.scroll.rememberScrollbarState
+import dev.stashy.standard.ui.modifiers.verticalScrollShadow
 import dev.stashy.standard.ui.responsive.ContainerSize
 import dev.stashy.standard.ui.responsive.LocalResponsiveInfo
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import screens.home.components.HomeHeader
 import screens.home.components.NavBlock
-import screens.home.components.SiteFooter
 import ui.LocalScaffoldPadding
 import ui.preview.DevicePreview
 import ui.preview.PreviewHost
@@ -33,6 +35,7 @@ fun HomeScreen(
 ) {
     val navigator = LocalNavigator.current
     val scrollState = rememberScrollState()
+    val scrollbarState = rememberScrollbarState(scrollState)
 
     val expanded = LocalResponsiveInfo.current.width > ContainerSize.Medium
 
@@ -40,6 +43,12 @@ fun HomeScreen(
         Column(
             Modifier
                 .weight(1f)
+                .verticalScrollShadow(
+                    scrollbarState,
+                    height = 128.dp,
+                    color = MaterialTheme.colorScheme.background,
+                    easing = EaseOutCubic
+                )
                 .verticalScroll(scrollState)
                 .padding(LocalScaffoldPadding.current),
         ) {
@@ -75,7 +84,7 @@ fun HomeScreen(
                 }
             }
         }
-        VerticalScrollbar(scrollState)
+        VerticalScrollbar(scrollbarState)
     }
 }
 
