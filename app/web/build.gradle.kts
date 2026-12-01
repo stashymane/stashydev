@@ -36,12 +36,12 @@ webPreload {
 
     val resourcesPath = "/composeResources/dev.stashy.home"
 
-    fetch("$resourcesPath/font/Inter-VariableFont_opsz_wght.ttf")
-    fetch("$resourcesPath/font/PlayfairDisplay-VariableFont_wght.ttf")
-    fetch("$resourcesPath/font/Geologica-VariableFont_CRSV,SHRP,slnt,wght.ttf")
+    font("$resourcesPath/font/Inter-VariableFont_opsz_wght.ttf")
+    font("$resourcesPath/font/PlayfairDisplay-VariableFont_wght.ttf")
+    font("$resourcesPath/font/Geologica-VariableFont_CRSV,SHRP,slnt,wght.ttf")
 
-    fetch("$resourcesPath/font/Inter-Italic-VariableFont_opsz_wght.ttf")
-    fetch("$resourcesPath/font/PlayfairDisplay-Italic-VariableFont_wght.ttf")
+    font("$resourcesPath/font/Inter-Italic-VariableFont_opsz_wght.ttf")
+    font("$resourcesPath/font/PlayfairDisplay-Italic-VariableFont_wght.ttf")
 
     prefetch {
         val base = staticBaseUrl.get()
