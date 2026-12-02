@@ -1,6 +1,6 @@
 package source
 
-internal val GloopShaderSource = """
+internal const val GloopShaderSource = """
     uniform float iTime;
     uniform float density;
     uniform float2 seed;

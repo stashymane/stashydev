@@ -1,6 +1,6 @@
 package source
 
-internal val PixelGridShaderSource = """
+internal const val PixelGridShaderSource = """
     uniform float iTime;
     uniform float2 iResolution;
     uniform float density;

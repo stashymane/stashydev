@@ -11,7 +11,7 @@ import icons.outlinelarge.FitScreen
 import icons.outlinelarge.UserSearch
 import org.jetbrains.compose.resources.StringResource
 
-data class NavEntry(
+value class NavEntry(
     val screen: Screen,
     val title: StringResource,
     val icon: ImageVector

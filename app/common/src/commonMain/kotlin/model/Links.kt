@@ -1,15 +1,15 @@
 package model
 
-import io.ktor.http.Url
+import io.ktor.http.*
 import okio.ByteString.Companion.decodeHex
 
-class Link(
+value class Link(
     val url: Url,
     val name: String = url.host
 ) {
     constructor(url: String, name: String) : this(Url(url), name)
 
-    class Group(
+    value class Group(
         val name: String,
         val links: List<Link>
     )

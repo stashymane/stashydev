@@ -5,7 +5,7 @@ import io.ktor.resources.*
 import kotlinx.serialization.Serializable
 
 @Serializable
-sealed class Screen : NavKey {
+sealed value class Screen : NavKey {
     @Serializable
     sealed class Popup : Screen() {
         //TODO popup screens
@@ -13,19 +13,19 @@ sealed class Screen : NavKey {
 
     @Serializable
     @Resource("/")
-    data object Home : Screen()
+    value object Home : Screen()
 
     @Serializable
     @Resource("/projects")
-    data object Projects : Screen()
+    value object Projects : Screen()
 
     @Serializable
     @Resource("/media")
-    data object Media : Screen()
+    value object Media : Screen()
 
     @Serializable
     @Resource("/about")
-    data object About : Screen()
+    value object About : Screen()
 }
 
 val TopLevelRoutes: Set<Screen> = setOf(

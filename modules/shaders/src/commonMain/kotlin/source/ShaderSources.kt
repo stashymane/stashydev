@@ -1,7 +1,8 @@
 package source
 
+@Suppress("ConstPropertyName")
 internal object ShaderSources {
-    internal val Gloop = GloopShaderSource
-    internal val PixelGrid = PixelGridShaderSource
-    internal val MeshGradient = MeshGradientShaderSource
+    internal const val Gloop = GloopShaderSource
+    internal const val PixelGrid = PixelGridShaderSource
+    internal const val MeshGradient = MeshGradientShaderSource
 }
