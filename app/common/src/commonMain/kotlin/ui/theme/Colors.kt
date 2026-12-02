@@ -6,5 +6,8 @@ import androidx.compose.ui.graphics.compositeOver
 
 val AppSeedColor: Color = Color(0xFF9476FF)
 
-val ColorScheme.outlineLow: Color
+val ColorScheme.outlineLower: Color
     get() = onSurface.copy(alpha = 0.1f).compositeOver(background)
+
+val ColorScheme.outlineLow: Color
+    get() = onSurface.copy(alpha = 0.1f).compositeOver(surface)

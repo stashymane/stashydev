@@ -21,11 +21,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.stashy.standard.ui.components.toRelativeString
 import dev.stashy.standard.ui.gradients.fullRadialGradient
 import dev.stashy.standard.ui.gradients.stop
 import dev.stashy.standard.ui.responsive.ContainerSize
 import dev.stashy.standard.ui.responsive.LocalResponsiveInfo
-import dev.stashy.standard.ui.components.toRelativeString
 import model.Links
 import org.koin.compose.viewmodel.koinViewModel
 import screens.LoadingFailedScreen
@@ -34,9 +34,12 @@ import screens.ScreenContent
 import screens.about.components.BusinessCard
 import screens.about.components.ContributionGraph
 import ui.components.LinkButton
+import ui.modifiers.outerBorder
 import ui.preview.DevicePreview
 import ui.preview.PreviewData
 import ui.preview.PreviewHost
+import ui.theme.AppSeedColor
+import ui.theme.outlineLower
 import kotlin.math.min
 
 @Composable
@@ -72,11 +75,10 @@ private fun AboutScreenContent(meta: UserMeta) = ScreenContent {
         else -> 1
     }
 
-    Box(Modifier.padding(8.dp)) {
+    Box(Modifier.outerBorder(1.dp, MaterialTheme.colorScheme.outlineLower)) {
         val surfaceColor = lerp(
-            MaterialTheme.colorScheme.primaryContainer,
-            MaterialTheme.colorScheme.surfaceContainer,
-            0.9f
+            AppSeedColor,
+            MaterialTheme.colorScheme.surface, 0.9f
         )
 
         ContributionGraph(

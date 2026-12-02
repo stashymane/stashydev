@@ -19,11 +19,11 @@ import ui.modifiers.outerBorder
 import ui.nav.LayoutConfig
 import ui.nav.ResponsiveScene
 import ui.nav.crossRootMetadata
-import ui.theme.outlineLow
+import ui.theme.outlineLower
 
 @Composable
 private fun Modifier.defaultSceneEffects() = background(MaterialTheme.colorScheme.surface)
-    .outerBorder(1.dp, MaterialTheme.colorScheme.outlineLow)
+    .outerBorder(1.dp, MaterialTheme.colorScheme.outlineLower)
     .outerBorder(2.dp, Color.Black)
 
 private fun sceneMetadata(

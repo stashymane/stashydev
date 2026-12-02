@@ -25,9 +25,10 @@ import org.koin.compose.koinInject
 import screens.home.components.HomeHeader
 import screens.home.components.NavBlock
 import ui.LocalScaffoldPadding
+import ui.modifiers.outerBorder
 import ui.preview.DevicePreview
 import ui.preview.PreviewHost
-import ui.theme.outlineLow
+import ui.theme.outlineLower
 
 @Composable
 fun HomeScreen(
@@ -54,33 +55,29 @@ fun HomeScreen(
         ) {
             HomeHeader(expanded, Modifier.fillMaxWidth().padding(16.dp))
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineLow)
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineLower)
 
             Grid(
                 {
                     if (expanded) {
                         column(1.fr)
-                        column(GridTrackSize.Auto)
                         column(1.fr)
-                        column(GridTrackSize.Auto)
                         column(1.fr)
                     } else {
                         column(1.fr)
                     }
+
+                    gap(1.dp)
                 },
                 Modifier.fillMaxWidth()
             ) {
-                vm.cards.forEachIndexed { index, card ->
+                vm.cards.forEach { card ->
                     NavBlock(
-                        Modifier.fillMaxSize(),
+                        Modifier.fillMaxSize().outerBorder(1.dp, MaterialTheme.colorScheme.outlineLower),
                         onClick = { navigator.navigate(card.screen) },
                         icon = card.icon,
                         text = stringResource(card.title),
                         background = { card.background.invoke(this) })
-
-                    if (index < vm.cards.size)
-                        if (expanded) VerticalDivider(color = MaterialTheme.colorScheme.outlineLow)
-                        else HorizontalDivider(color = MaterialTheme.colorScheme.outlineLow)
                 }
             }
         }

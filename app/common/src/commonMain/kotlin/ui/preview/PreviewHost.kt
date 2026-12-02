@@ -6,6 +6,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import dev.stashy.navigation.compose.LocalNavigator
@@ -15,6 +16,8 @@ import model.Screen
 import model.TopLevelRoutes
 import ui.LocalSharedTransitionScope
 import ui.theme.AppTheme
+import ui.theme.LocalThemePaletteCache
+import ui.theme.ThemePaletteCache
 
 @Composable
 fun PreviewHost(
@@ -25,16 +28,19 @@ fun PreviewHost(
         topLevelRoutes = TopLevelRoutes,
     )
     val navigator = rememberNavigator<Screen>(state)
+    val paletteCache = LocalThemePaletteCache.current ?: remember { ThemePaletteCache() }
 
-    AppTheme(Color.Blue, isSystemInDarkTheme()) {
-        AnimatedContent(Unit) {
-            SharedTransitionLayout {
-                CompositionLocalProvider(
-                    LocalSharedTransitionScope provides this@SharedTransitionLayout,
-                    LocalNavAnimatedContentScope provides this@AnimatedContent,
-                    LocalNavigator provides navigator,
-                ) {
-                    Surface(content = content)
+    CompositionLocalProvider(LocalThemePaletteCache provides paletteCache) {
+        AppTheme(Color.Blue, isSystemInDarkTheme()) {
+            AnimatedContent(Unit) {
+                SharedTransitionLayout {
+                    CompositionLocalProvider(
+                        LocalSharedTransitionScope provides this@SharedTransitionLayout,
+                        LocalNavAnimatedContentScope provides this@AnimatedContent,
+                        LocalNavigator provides navigator,
+                    ) {
+                        Surface(content = content)
+                    }
                 }
             }
         }
