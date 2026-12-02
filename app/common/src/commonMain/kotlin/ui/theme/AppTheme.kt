@@ -18,7 +18,7 @@ val LocalAppTypography = staticCompositionLocalOf<Typography?> { null }
 fun AppTheme(
     color: Color,
     isDark: Boolean = LocalSettings.current.themeMode.isDark(),
-    style: PaletteStyle = PaletteStyle.Expressive,
+    style: PaletteStyle = PaletteStyle.TonalSpot,
     animate: Boolean = true,
     typography: Typography? = null,
     content: @Composable () -> Unit

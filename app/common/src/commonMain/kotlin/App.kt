@@ -38,6 +38,7 @@ import ui.Navigation
 import ui.PreloadContent
 import ui.modifiers.dotGridOverlay
 import ui.preview.DevicePreview
+import ui.theme.AppSeedColor
 import ui.theme.AppTheme
 import ui.theme.LocalThemePaletteCache
 import ui.theme.ThemePaletteCache
@@ -65,7 +66,7 @@ fun App() {
         CompositionLocalProvider(
             LocalThemePaletteCache provides paletteCache,
         ) {
-            AppTheme(Color(0xFF9476FF)) {
+            AppTheme(AppSeedColor) {
                 val responsiveInfo = rememberResponsiveInfo()
                 val scrollbarStyle = ScrollbarStyle.default(thickness = 4.dp)
 
