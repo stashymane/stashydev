@@ -1,22 +1,23 @@
 package data
 
 import RepoMeta
+import dev.stashy.data.CachePolicy
 import dev.stashy.data.DataSource
-import dev.stashy.data.SharedDataSource
+import dev.stashy.data.cached
 import dev.stashy.data.deserialize
-import dev.stashy.data.shared
 import json
+import kotlinx.coroutines.CoroutineScope
 
-class ProjectsRepository(
-    val repos: SharedDataSource<RepoMeta>,
+value class ProjectsRepository(
+    val repos: DataSource<RepoMeta>,
 ) {
-    constructor() : this(
+    constructor(scope: CoroutineScope) : this(
         repos = DataSource { StaticApi.fetch("repo.json") }
             .deserialize<RepoMeta>(json)
-            .shared()
+            .cached(scope, CachePolicy.Bounded(1))
     )
 
     suspend fun preload() {
-        repos.preload()
+        repos.await()
     }
 }

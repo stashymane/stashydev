@@ -1,22 +1,23 @@
 package data
 
 import UserMeta
+import dev.stashy.data.CachePolicy
 import dev.stashy.data.DataSource
-import dev.stashy.data.SharedDataSource
+import dev.stashy.data.cached
 import dev.stashy.data.deserialize
-import dev.stashy.data.shared
 import json
+import kotlinx.coroutines.CoroutineScope
 
-class AboutRepository(
-    val data: SharedDataSource<UserMeta>,
+value class AboutRepository(
+    val data: DataSource<UserMeta>,
 ) {
-    constructor() : this(
+    constructor(scope: CoroutineScope) : this(
         data = DataSource { StaticApi.fetch("user.json") }
             .deserialize<UserMeta>(json)
-            .shared()
+            .cached(scope, CachePolicy.Bounded(1))
     )
 
     suspend fun preload() {
-        data.preload()
+        data.await()
     }
 }

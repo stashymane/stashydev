@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import data.ProjectsRepository
 import dev.stashy.data.DataSource
-import dev.stashy.data.shared
 import dev.stashy.standard.ui.responsive.LocalResponsiveInfo
 import org.koin.compose.viewmodel.koinViewModel
 import screens.LoadingFailedScreen
@@ -111,7 +110,7 @@ private fun ProjectScreenContent(
 private fun ProjectScreenPreview() = PreviewHost {
     val vm = remember {
         ProjectsViewmodel(
-            ProjectsRepository(repos = DataSource { PreviewData.repoMeta }.shared())
+            ProjectsRepository(repos = DataSource { PreviewData.repoMeta })
         )
     }
 
