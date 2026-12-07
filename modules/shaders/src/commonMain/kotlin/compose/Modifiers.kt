@@ -1,11 +1,8 @@
 package compose
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.ShaderBrush
@@ -13,17 +10,12 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.platform.LocalDensity
 import isLowPowerPlatform
-import shaders.GloopShader
-import shaders.MeshGradientShader
-import shaders.PixelGridShader
-import shaders.rememberGloopShader
-import shaders.rememberMeshGradientShader
-import shaders.rememberPixelGridShader
+import shaders.*
 import kotlin.random.Random
 
 @Composable
 fun Modifier.glorp(
-    seed: Long = remember { Random.nextLong() },
+    seed: Long = rememberSaveable { Random.nextLong() },
     config: @Composable GloopShader.() -> Unit = {
         bgColor = MaterialTheme.colorScheme.surface
         lineColor = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -56,7 +48,7 @@ fun Modifier.glorp(
 
 @Composable
 fun Modifier.pixelGrid(
-    seed: Long = remember { Random.nextLong() },
+    seed: Long = rememberSaveable { Random.nextLong() },
     config: @Composable PixelGridShader.() -> Unit = {
         bgColor = MaterialTheme.colorScheme.surface
         color1 = bgColor
@@ -94,7 +86,7 @@ fun Modifier.pixelGrid(
 
 @Composable
 fun Modifier.meshGradient(
-    seed: Long = remember { Random.nextLong() },
+    seed: Long = rememberSaveable { Random.nextLong() },
     config: @Composable MeshGradientShader.() -> Unit = {
         color1 = MaterialTheme.colorScheme.primary
         color2 = MaterialTheme.colorScheme.primaryContainer
