@@ -11,7 +11,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.stashy.data.DataSourceState
 import dev.stashy.standard.ui.components.toRelativeString
 import dev.stashy.standard.ui.gradients.fullRadialGradient
 import dev.stashy.standard.ui.gradients.stop
@@ -48,21 +48,17 @@ fun AboutScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
 
-    LaunchedEffect(state) {
-        vm.onLaunch()
-    }
-
     AnimatedContent(
         state,
         transitionSpec = { fadeIn() togetherWith fadeOut() }
     ) { screenState ->
         when (screenState) {
-            is AboutScreenState.Loading -> LoadingScreen {}
-            is AboutScreenState.Failed -> LoadingFailedScreen(onRetry = vm::onReload, error = screenState.error) {
+            is DataSourceState.Loading -> LoadingScreen {}
+            is DataSourceState.Failure -> LoadingFailedScreen(onRetry = vm::onReload, error = screenState.cause) {
                 Text("An error occurred while loading the profile.")
             }
 
-            is AboutScreenState.Success -> AboutScreenContent(screenState.meta)
+            is DataSourceState.Success -> AboutScreenContent(screenState.value)
         }
     }
 }

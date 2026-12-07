@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -21,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import data.ProjectsRepository
 import dev.stashy.data.DataSource
+import dev.stashy.data.DataSourceState
 import dev.stashy.standard.ui.responsive.LocalResponsiveInfo
 import org.koin.compose.viewmodel.koinViewModel
 import screens.LoadingFailedScreen
@@ -40,21 +40,20 @@ fun ProjectsScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
 
-    LaunchedEffect(state) {
-        vm.onLaunch()
-    }
-
     AnimatedContent(
         state,
         transitionSpec = { fadeIn() togetherWith fadeOut() }
     ) { state ->
         when (state) {
-            is Loading -> LoadingScreen {}
-            is Failed -> LoadingFailedScreen(onRetry = vm::onReload, error = state.error) {
+            is DataSourceState.Loading -> LoadingScreen {}
+            is DataSourceState.Failure -> LoadingFailedScreen(onRetry = vm::onReload, error = state.cause) {
                 Text("An error occurred while loading projects.")
             }
 
-            is Success -> ProjectScreenContent(featured = state.featured, latest = state.latest)
+            is DataSourceState.Success -> ProjectScreenContent(
+                featured = state.value.featured,
+                latest = state.value.latest,
+            )
         }
     }
 }
@@ -112,10 +111,6 @@ private fun ProjectScreenPreview() = PreviewHost {
         ProjectsViewmodel(
             ProjectsRepository(repos = DataSource { PreviewData.repoMeta })
         )
-    }
-
-    LaunchedEffect(Unit) {
-        vm.onLaunch()
     }
 
     ProjectsScreen(vm)

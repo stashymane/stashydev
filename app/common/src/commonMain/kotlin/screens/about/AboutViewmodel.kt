@@ -4,44 +4,23 @@ import UserMeta
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import data.AboutRepository
-import kotlinx.coroutines.flow.MutableStateFlow
+import dev.stashy.data.DataSourceState
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class AboutViewmodel(
     private val repo: AboutRepository,
 ) : ViewModel() {
-    var state: MutableStateFlow<AboutScreenState> = MutableStateFlow(
-        successOrNull() ?: AboutScreenState.Loading
-    )
-
-    fun onLaunch() {
-        if (state.value is AboutScreenState.Loading) {
-            viewModelScope.launch { load() }
-        }
-    }
+    val state: StateFlow<DataSourceState<UserMeta>> = repo.data.state
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            repo.data.currentState,
+        )
 
     fun onReload() {
-        viewModelScope.launch { load() }
+        viewModelScope.launch { repo.data.refresh() }
     }
-
-    suspend fun load() {
-        state.emit(AboutScreenState.Loading)
-
-        repo.data.await().fold(
-            onSuccess = { state.emit(AboutScreenState.Success(it)) },
-            onFailure = {
-                it.printStackTrace()
-                state.emit(AboutScreenState.Failed(it))
-            }
-        )
-    }
-
-    private fun successOrNull(): AboutScreenState.Success? =
-        repo.data.getOrNull()?.let { AboutScreenState.Success(it) }
-}
-
-sealed class AboutScreenState {
-    object Loading : AboutScreenState()
-    class Success(val meta: UserMeta) : AboutScreenState()
-    class Failed(val error: Throwable) : AboutScreenState()
 }
